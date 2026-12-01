@@ -765,12 +765,8 @@ html {
   .scroll-cue-mouse::before { animation: none; }
 }
 
-/* About: bottom-left of the intro section */
-.about-intro {
-  position: relative;
-}
-
+/* About: sits in the text column, under the social links */
 .about-intro .scroll-cue {
-  left: var(--gutter);
-  bottom: 32px;
+  position: static;
+  margin-top: clamp(40px, 7vh, 72px);
 }
