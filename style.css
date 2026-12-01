@@ -953,3 +953,76 @@ a {
     animation: none;
   }
 }
+
+/* "Scroll to explore" cue: mouse outline with a falling dot */
+html {
+  scroll-behavior: smooth;
+}
+
+.scroll-cue {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(244, 242, 248, 0.62);
+  text-decoration: none;
+  transition: color 0.25s ease;
+  animation: scroll-cue-in 1s 0.6s ease both;
+}
+
+.scroll-cue:hover {
+  color: #f4f2f8;
+}
+
+.scroll-cue-mouse {
+  position: relative;
+  width: 16px;
+  height: 24px;
+  border: 1.5px solid currentColor;
+  border-radius: 9px;
+}
+
+.scroll-cue-mouse::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #8b5cf6;
+  animation: scroll-cue-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-dot {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes scroll-cue-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-cue,
+  .scroll-cue-mouse::before { animation: none; }
+}
+
+/* Home: sits on the left edge, mid-height, clear of the photo and the name */
+.hero .scroll-cue {
+  left: var(--hero-gutter);
+  top: 50%;
+}
+
+@media (max-width: 768px) {
+  .hero .scroll-cue {
+    display: none;
+  }
+}
